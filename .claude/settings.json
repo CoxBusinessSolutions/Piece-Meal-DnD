@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ \"$CLAUDE_CODE_REMOTE\" = \"true\" ] || exit 0; curl -s -m 5 -o /dev/null -X POST https://claude.coxbiz.dev/event -H \"Authorization: Bearer $CCDASH_TOKEN\" -H \"Content-Type: application/json\" --data-binary @- || true",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [{ "hooks": [{ "type": "http", "url": "https://claude.coxbiz.dev/event", "headers": { "Authorization": "Bearer $CCDASH_TOKEN" }, "allowedEnvVars": ["CCDASH_TOKEN"], "timeout": 3 }] }],
+    "PreToolUse": [{ "hooks": [{ "type": "http", "url": "https://claude.coxbiz.dev/event", "headers": { "Authorization": "Bearer $CCDASH_TOKEN" }, "allowedEnvVars": ["CCDASH_TOKEN"], "timeout": 3 }] }],
+    "PostToolUse": [{ "hooks": [{ "type": "http", "url": "https://claude.coxbiz.dev/event", "headers": { "Authorization": "Bearer $CCDASH_TOKEN" }, "allowedEnvVars": ["CCDASH_TOKEN"], "timeout": 3 }] }],
+    "PostToolUseFailure": [{ "hooks": [{ "type": "http", "url": "https://claude.coxbiz.dev/event", "headers": { "Authorization": "Bearer $CCDASH_TOKEN" }, "allowedEnvVars": ["CCDASH_TOKEN"], "timeout": 3 }] }],
+    "PermissionRequest": [{ "hooks": [{ "type": "http", "url": "https://claude.coxbiz.dev/event", "headers": { "Authorization": "Bearer $CCDASH_TOKEN" }, "allowedEnvVars": ["CCDASH_TOKEN"], "timeout": 3 }] }],
+    "Notification": [{ "hooks": [{ "type": "http", "url": "https://claude.coxbiz.dev/event", "headers": { "Authorization": "Bearer $CCDASH_TOKEN" }, "allowedEnvVars": ["CCDASH_TOKEN"], "timeout": 3 }] }],
+    "SubagentStart": [{ "hooks": [{ "type": "http", "url": "https://claude.coxbiz.dev/event", "headers": { "Authorization": "Bearer $CCDASH_TOKEN" }, "allowedEnvVars": ["CCDASH_TOKEN"], "timeout": 3 }] }],
+    "SubagentStop": [{ "hooks": [{ "type": "http", "url": "https://claude.coxbiz.dev/event", "headers": { "Authorization": "Bearer $CCDASH_TOKEN" }, "allowedEnvVars": ["CCDASH_TOKEN"], "timeout": 3 }] }],
+    "Stop": [{ "hooks": [{ "type": "http", "url": "https://claude.coxbiz.dev/event", "headers": { "Authorization": "Bearer $CCDASH_TOKEN" }, "allowedEnvVars": ["CCDASH_TOKEN"], "timeout": 3 }] }],
+    "StopFailure": [{ "hooks": [{ "type": "http", "url": "https://claude.coxbiz.dev/event", "headers": { "Authorization": "Bearer $CCDASH_TOKEN" }, "allowedEnvVars": ["CCDASH_TOKEN"], "timeout": 3 }] }],
+    "SessionEnd": [{ "hooks": [{ "type": "http", "url": "https://claude.coxbiz.dev/event", "headers": { "Authorization": "Bearer $CCDASH_TOKEN" }, "allowedEnvVars": ["CCDASH_TOKEN"], "timeout": 2 }] }]
+  }
+}
